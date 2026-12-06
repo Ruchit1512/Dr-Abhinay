@@ -133,3 +133,102 @@ galleryDialog.addEventListener('close', () => {
   galleryWindow.classList.remove('is-viewing');
   galleryOpener?.focus({ preventScroll: true });
 });
+
+const heroScenes = [...document.querySelectorAll('.hero-scene')];
+const heroIndicators = [...document.querySelectorAll('.hero-scene-indicators i')];
+const heroControls = document.querySelector('.hero-motion');
+const heroPause = document.querySelector('.hero-pause');
+const heroTitle = document.querySelector('#hero-title');
+const heroTitleLine = heroTitle.querySelector('span');
+const heroAccent = heroTitle.querySelector('em');
+const heroDescription = document.querySelector('.hero-description');
+const initialHeroCopy = {
+  title: heroTitleLine.textContent,
+  accent: heroAccent.textContent,
+  description: heroDescription.textContent.replace(/\s+/g, ' ').trim()
+};
+let heroCopyAnimations = [];
+let sceneIndex = 0;
+let heroTimer;
+let heroPaused = false;
+
+function showHeroScene(index) {
+  heroScenes[sceneIndex].classList.remove('is-current');
+  heroIndicators[sceneIndex].classList.remove('is-current');
+  sceneIndex = index;
+  heroScenes[index].classList.add('is-current');
+  heroIndicators[index].classList.add('is-current');
+
+  const copy = index === 0 ? initialHeroCopy : heroScenes[index].dataset;
+  heroTitleLine.textContent = copy.title;
+  heroAccent.textContent = copy.accent;
+  heroDescription.textContent = copy.description;
+  heroCopyAnimations.forEach(animation => animation.cancel());
+  heroCopyAnimations = [];
+
+  if (!reducedMotion.matches && typeof heroTitle.animate === 'function') {
+    heroCopyAnimations = [heroTitle, heroDescription].map((element, position) => element.animate(
+      [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 520, delay: position * 70, easing: 'ease-out', fill: 'backwards' }
+    ));
+  }
+}
+
+function syncHeroMotion() {
+  clearInterval(heroTimer);
+  heroControls.hidden = reducedMotion.matches;
+  if (reducedMotion.matches) showHeroScene(0);
+  if (!reducedMotion.matches && !heroPaused && !document.hidden) {
+    heroTimer = setInterval(() => showHeroScene((sceneIndex + 1) % heroScenes.length), 6500);
+  }
+}
+
+heroPause.addEventListener('click', () => {
+  heroPaused = !heroPaused;
+  heroPause.textContent = heroPaused ? 'Play slideshow' : 'Pause slideshow';
+  syncHeroMotion();
+});
+document.addEventListener('visibilitychange', syncHeroMotion);
+reducedMotion.addEventListener('change', syncHeroMotion);
+syncHeroMotion();
+
+
+
+const medicineShowcase = document.querySelector('.medicine-showcase');
+const medicineCards = [...medicineShowcase.querySelectorAll('.medicine-entry')];
+const medicineStage = medicineShowcase.querySelector('.medicine-scroll-stage');
+
+{
+  const stageImages = medicineCards.map(card => card.querySelector('img').cloneNode());
+  medicineStage.append(...stageImages);
+  medicineStage.hidden = false;
+  medicineShowcase.classList.add('is-enhanced');
+  let activeMedicineCard = -1;
+
+  function highlightMedicineCard(index) {
+    if (activeMedicineCard === index) return;
+    if (activeMedicineCard >= 0) {
+      medicineCards[activeMedicineCard].classList.remove('is-active');
+      stageImages[activeMedicineCard].classList.remove('is-active');
+    }
+    activeMedicineCard = index;
+    medicineCards[index].classList.add('is-active');
+    stageImages[index].classList.add('is-active');
+  }
+
+  highlightMedicineCard(0);
+  let medicineFrame;
+  function syncScrollStage() {
+    if (medicineFrame) return;
+    medicineFrame = requestAnimationFrame(() => {
+      medicineFrame = null;
+      if (medicineStage.getClientRects().length === 0) return;
+      const readingLine = window.innerHeight * .45;
+      const next = medicineCards.findIndex(card => card.getBoundingClientRect().bottom >= readingLine);
+      highlightMedicineCard(next < 0 ? medicineCards.length - 1 : next);
+    });
+  }
+  window.addEventListener('scroll', syncScrollStage, { passive: true });
+  window.addEventListener('resize', syncScrollStage);
+  syncScrollStage();
+}

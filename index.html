@@ -19,34 +19,27 @@
       <a class="brand" href="#home" aria-label="Arugn Clinic home"><span class="clinic-logo" aria-hidden="true"><img
             src="assets/arugn-logo.jpg" alt="" width="1080" height="1080"></span></a>
       <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
-      <nav id="navigation" aria-label="Main navigation"><a href="#doctor">Doctor</a><a href="#services">Services</a><a
+      <nav id="navigation" aria-label="Main navigation"><a href="#doctor">Doctor</a><a href="#services">Services</a><a href="#facilities">Facilities</a><a
           href="#eye-care">Eye Care</a><a href="#visit">Visit</a></nav>
       <a class="button primary header-cta" href="#booking">Book a visit</a>
     </div>
   </header>
   <main id="main">
-    <section class="hero wrap" id="home" aria-labelledby="hero-title">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-scenes" aria-hidden="true">
+        <img class="hero-scene hero-scene-doctor is-current" src="assets/dr-abhinay-consultation-v2.jpg" alt="" decoding="async">
+        <img class="hero-scene" src="assets/hero-heart-care.jpg" alt="" data-title="Know your numbers." data-accent="Care for your heart." data-description="Consult Dr. Abhinay Krishna Soni about high blood pressure, cardiovascular concerns and follow-up care." decoding="async" fetchpriority="low">
+        <img class="hero-scene" src="assets/hero-eye-care.jpg" alt="" data-title="Focused on" data-accent="your vision." data-description="Consult Dr. Divya Raichandani for specialist eye care, including cataract, glaucoma and retina care." decoding="async" fetchpriority="low">
+      </div>
       <div class="hero-copy">
-
-        <h1 id="hero-title">Personal care.<br><em>Specialist medicine.</em></h1>
-        <p>Consult Dr. Abhinay Krishna Soni for adult health concerns, chronic conditions, preventive care and follow-up
+        <p class="eyebrow"><span></span> Arugn Clinic · Bhopal</p>
+        <h1 id="hero-title"><span>Care for adults.</span><br><em>Specialist medicine.</em></h1>
+        <p class="hero-description">Consult Dr. Abhinay Krishna Soni for adult health concerns, chronic conditions, preventive care and follow-up
           at Arugn Clinic.</p>
         <div class="actions"><a class="button primary" href="#booking">Book a consultation</a><a
             class="button secondary" href="#services">Explore services</a></div>
       </div>
-      <figure class="portrait">
-        <img src="assets/dr-abhinay-hero.png" alt="Dr. Abhinay Krishna Soni" width="1254" height="1254"
-          fetchpriority="high">
-        <figcaption class="doctor-credentials">
-          <svg class="credential-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 3H4v5a5 5 0 0 0 10 0V3h-2M9 13v2a4 4 0 0 0 8 0v-3" />
-            <circle cx="17" cy="9.5" r="2.5" />
-          </svg>
-          <div><span class="credential-role">Consultant Physician</span><strong>Dr. Abhinay Krishna
-              Soni</strong><small>MBBS, MD (Medicine)</small></div>
-        </figcaption>
-      </figure>
+      <div class="hero-motion" hidden><span class="hero-scene-indicators" aria-hidden="true"><i class="is-current"></i><i></i><i></i></span><button class="hero-pause" type="button">Pause slideshow</button></div>
     </section>
     <div class="wrap marquee" role="group" aria-label="Clinic specialties">
       <div class="marquee-label"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-6 4 12 3-6h6"/></svg><span>Explore care</span></div>
@@ -54,20 +47,18 @@
 <a href="#services">Diabetes &amp; thyroid care</a>
 <a href="#services">Heart health</a>
 <a href="#eye-care">Specialist eye care</a>
-<a href="#visit">Day care facilities</a>
+<a href="#facilities">Day care facilities</a>
 <a href="#services">Preventive care</a></div><div class="marquee-items" aria-hidden="true"><a href="#services" tabindex="-1">Internal medicine</a>
 <a href="#services" tabindex="-1">Diabetes &amp; thyroid care</a>
 <a href="#services" tabindex="-1">Heart health</a>
 <a href="#eye-care" tabindex="-1">Specialist eye care</a>
-<a href="#visit" tabindex="-1">Day care facilities</a>
+<a href="#facilities" tabindex="-1">Day care facilities</a>
 <a href="#services" tabindex="-1">Preventive care</a></div></div></div>
     </div>
     <section class="section wrap intro" id="doctor" data-reveal>
-      <div class="intro-media"><img src="assets/dr-abhinay-consultation-v2.jpg"
-          alt="AI-edited image of Dr. Abhinay Krishna Soni consulting with a patient" width="1536" height="1024"
-          loading="lazy"></div>
+      <div class="intro-media about-studio"><img src="assets/dr-abhinay-hero.png" alt="Dr. Abhinay Krishna Soni" width="1254" height="1254" loading="lazy" decoding="async"></div>
       <div class="intro-copy">
-        <p class="eyebrow"><span></span> Your physician</p>
+        <p class="eyebrow"><span></span> Consultant Physician</p>
         <h2>Meet Dr. Abhinay Krishna Soni</h2>
         <p class="qualification">MBBS, MD (Medicine)</p>
         <p>Dr. Abhinay Krishna Soni provides internal medicine consultations at Arugn Clinic, covering concerns such as diabetes,
@@ -96,48 +87,93 @@
           </figure>
         </div>
         </div>
-        <div class="medicine-directory">
-          <article class="medicine-entry" data-reveal>
+        <section class="medicine-showcase" aria-labelledby="medicine-slider-title">
+          <div class="medicine-showcase-heading">
+            <h3 id="medicine-slider-title">Explore specialties</h3>
+          </div>
+          <div class="medicine-showcase-layout">
+            <div class="medicine-directory" id="medicine-slides">
+          <article class="medicine-entry">
             <img class="medicine-thumb" src="assets/services/critical-care.jpg" loading="lazy" alt="">
             <div><h3>Critical care</h3><p>Contact the clinic for information about critical care services.</p></div>
           </article>
-          <article class="medicine-entry" data-reveal>
+          <article class="medicine-entry">
             <img class="medicine-thumb" src="assets/services/endocrine.jpg" loading="lazy" alt="">
             <div><h3>Endocrine disorders</h3><p>Diabetes, hypothyroidism, hyperthyroidism, obesity, PCOS and sexual dysfunction.</p></div>
           </article>
-          <article class="medicine-entry" data-reveal>
+          <article class="medicine-entry">
             <img class="medicine-thumb" src="assets/services/cardiovascular.jpg" loading="lazy" alt="">
             <div><h3>Cardiovascular disorders</h3><p>Hypertension, arrhythmia, heart failure, ischaemic heart disease and peripheral vascular disease.</p></div>
           </article>
-          <article class="medicine-entry" data-reveal>
+          <article class="medicine-entry">
             <img class="medicine-thumb" src="assets/services/respiratory.jpg" loading="lazy" alt="">
             <div><h3>Respiratory disorders</h3><p>COPD, asthma, pneumonia and interstitial lung disease.</p></div>
           </article>
-          <article class="medicine-entry" data-reveal>
+          <article class="medicine-entry">
             <img class="medicine-thumb" src="assets/services/gastrointestinal.jpg" loading="lazy" alt="">
             <div><h3>Gastrointestinal disorders</h3><p>Peptic ulcers, viral hepatitis A, B, C and E, inflammatory bowel disease, cirrhosis, ascites, pancreatitis, chronic diarrhoea and jaundice.</p></div>
           </article>
-          <article class="medicine-entry" data-reveal>
+          <article class="medicine-entry">
             <img class="medicine-thumb" src="assets/services/neurological.jpg" loading="lazy" alt="">
             <div><h3>Neurological disorders</h3><p>Stroke, migraines and other headaches, neuropathy, Parkinson’s disease and seizures.</p></div>
           </article>
-          <article class="medicine-entry" data-reveal>
+          <article class="medicine-entry">
             <img class="medicine-thumb" src="assets/services/kidney.jpg" loading="lazy" alt="">
             <div><h3>Kidney and urinary disorders</h3><p>Chronic kidney disease, acute kidney injury, urinary tract infections and kidney stones.</p></div>
           </article>
-          <article class="medicine-entry" data-reveal>
+          <article class="medicine-entry">
             <img class="medicine-thumb" src="assets/services/joint.jpg" loading="lazy" alt="">
             <div><h3>Joint and bone disorders</h3><p>Osteoarthritis, rheumatoid arthritis, gout and osteoporosis.</p></div>
           </article>
-          <article class="medicine-entry" data-reveal>
+          <article class="medicine-entry">
             <img class="medicine-thumb" src="assets/services/infectious.jpg" loading="lazy" alt="">
             <div><h3>Infectious diseases</h3><p>Typhoid, malaria, dengue and other viral fevers, fungal infections, tuberculosis and gastroenteritis.</p></div>
           </article>
-          <article class="medicine-entry" data-reveal>
+          <article class="medicine-entry">
             <img class="medicine-thumb" src="assets/services/preventive.jpg" loading="lazy" alt="">
             <div><h3>Preventive and general care</h3><p>Anaemia, conditions affecting older adults, fatty liver disease, adult vaccination, lipid disorders, vitamin D and B12 deficiencies, and alcohol-related diseases.</p></div>
           </article>
-        </div>
+
+            </div>
+            <figure class="medicine-scroll-stage" aria-hidden="true" hidden></figure>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="wrap section facilities" id="facilities" aria-labelledby="facilities-title">
+      <div class="facilities-heading" data-reveal>
+        <h2 id="facilities-title">Clinic facilities</h2>
+        <a class="button secondary" href="tel:+918962918193">Ask about availability</a>
+      </div>
+      <div class="facilities-list">
+        <article class="facility facility-laboratory" data-reveal>
+          <img class="facility-photo" src="assets/facilities/laboratory.jpg" alt="" loading="lazy" decoding="async">
+          <div class="facility-copy">
+            <span class="facility-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v7l-4.2 7.1A2 2 0 0 0 7.5 20h9a2 2 0 0 0 1.7-2.9L14 10V3M8 15h8"/></svg></span>
+            <div><h3>Laboratory</h3><p>Ask the clinic about available lab tests and sample collection.</p></div>
+          </div>
+        </article>
+        <article class="facility facility-day-care" data-reveal>
+          <img class="facility-photo" src="assets/facilities/day-care.jpg" alt="" loading="lazy" decoding="async">
+          <div class="facility-copy">
+            <span class="facility-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3m-4 4v5m-2.5-2.5h5"/></svg></span>
+            <div><h3>Day Care</h3><p>8:00 AM – 10:00 PM</p></div>
+          </div>
+        </article>
+        <article class="facility facility-ecg" data-reveal>
+          <img class="facility-photo" src="assets/facilities/ecg.jpg" alt="" loading="lazy" decoding="async">
+          <div class="facility-copy">
+            <span class="facility-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-6 4 12 3-6h4"/></svg></span>
+            <div><h3>ECG</h3><p>Electrocardiogram testing. Call the clinic for availability.</p></div>
+          </div>
+        </article>
+        <article class="facility facility-pharmacy" data-reveal>
+          <img class="facility-photo" src="assets/facilities/pharmacy.jpg" alt="" loading="lazy" decoding="async">
+          <div class="facility-copy">
+            <span class="facility-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v4h4v8h-4v4H8v-4H4V8h4z"/></svg></span>
+            <div><h3>Pharmacy</h3><p>Contact the clinic for pharmacy timings and medicine availability.</p></div>
+          </div>
+        </article>
       </div>
     </section>
     <section class="section wrap" id="eye-care" aria-labelledby="eye-title" data-reveal>
@@ -290,7 +326,7 @@
         <p>Internal medicine and specialist eye care in Bhopal.</p>
       </div>
       <nav aria-label="Footer navigation" class="footer-links">
-        <div><h2>Care</h2><a href="#doctor">Meet the doctor</a><a href="#services">Medicine services</a><a href="#eye-care">Eye care</a></div>
+        <div><h2>Care</h2><a href="#doctor">Meet the doctor</a><a href="#services">Medicine services</a><a href="#facilities">Clinic facilities</a><a href="#eye-care">Eye care</a></div>
         <div><h2>Plan your visit</h2><a href="#booking">Appointments</a><a href="#visit">Location and hours</a><a href="#faq">FAQs</a><a href="#gallery">Gallery</a></div>
       </nav>
       <div class="footer-bottom"><span>Arugn Clinic · Bhopal</span><a href="#home">Back to top</a></div>
