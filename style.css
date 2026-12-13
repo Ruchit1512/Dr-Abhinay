@@ -3648,3 +3648,31 @@ html[lang="hi"] .two-tone-heading .heading-accent { font-family: "Noto Serif Dev
   .strip-phone { min-height: 30px; }
   .strip-hours { flex-basis: 100%; }
 }
+
+.header .brand { gap: 8px; }
+:is(.header .brand, .footer-brand) .clinic-logo {
+  position: relative;
+  width: 46px;
+  aspect-ratio: 5 / 4;
+  border-radius: 4px;
+}
+:is(.header .brand, .footer-brand) .clinic-logo img {
+  position: absolute;
+  top: -12.7%;
+  left: -17.5%;
+  width: 135%;
+  max-width: none;
+}
+.brand-name { color: #152c64; font-size: clamp(1rem, 1.35vw, 1.25rem); font-weight: 750; }
+
+.brand-arugn { text-transform: uppercase; }
+.brand-clinic { color: #1461b7; }
+
+.footer-name .footer-brand { display: inline-flex; align-items: center; gap: 9px; letter-spacing: 0; line-height: 1.1; }
+.footer-name .footer-brand .clinic-logo { margin: 0; width: 46px; }
+.footer-name .footer-brand .brand-name { color: #fff; }
+.footer-name .footer-brand :is(.brand-name, .brand-arugn, .brand-clinic) { font-family: inherit; font-style: normal; font-weight: 750; }
+.footer-name .footer-brand .brand-name { font-size: clamp(1.15rem, 2.1vw, 1.65rem); }
+.footer-name .footer-brand .brand-arugn { color: #fff; }
+.footer-name .footer-brand .brand-clinic { color: #9bd0ff; }
+

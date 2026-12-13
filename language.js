@@ -1,4 +1,7 @@
 const hindiCopy = {
+  "Clinic": "क्लिनिक",
+  "Arugn Clinic": "अरुग्ण क्लिनिक",
+  "Arugn Clinic home": "अरुग्ण क्लिनिक का मुख्य पेज",
   "Call Arugn Clinic at 89629 18193": "अरुग्ण क्लिनिक को 89629 18193 पर फ़ोन करें",
   "Doctor illustration for Dr. Divya Raichandani’s profile": "डॉ. दिव्या रायचंदानी की प्रोफ़ाइल के लिए डॉक्टर का चित्र",
   "Bring your recent reports and current prescriptions.": "हाल की रिपोर्ट और मौजूदा पर्चे लाएँ।",
