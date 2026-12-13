@@ -10,19 +10,34 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" id="aos-styles">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="language.js" defer></script>
+  <script src="services-nav.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
+  <div class="language-strip">
+    <div class="wrap">
+      <div class="strip-clinic-info">
+        <a class="strip-phone" href="tel:+918962918193" aria-label="Call Arugn Clinic at 89629 18193"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5H5.5a2 2 0 0 0-2 2A15 15 0 0 0 18.5 20.5a2 2 0 0 0 2-2V16l-4.5-2-1.5 2a11 11 0 0 1-6.5-6.5L10 8l-2-4.5Z"/></svg><span>+91 89629 18193</span></a>
+        <span class="strip-hours"><strong>Medicine OPD</strong> <span>6:00 PM – 8:30 PM</span></span>
+      </div>
+      <div class="language-picker" role="group" aria-label="Website language" translate="no">
+        <button class="language-option" type="button" lang="en" data-language="en" aria-pressed="true">English</button>
+        <button class="language-option" type="button" lang="hi" data-language="hi" aria-pressed="false">हिन्दी</button>
+
+      </div>
+    </div>
+  </div>
   <header class="header">
     <div class="wrap nav">
       <a class="brand" href="index.html" aria-label="Arugn Clinic home"><span class="clinic-logo" aria-hidden="true"><img
             src="assets/arugn-logo.jpg" alt="" width="1080" height="1080"></span></a>
       <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
       <nav id="navigation" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html" aria-current="page">Services</a><a href="eye-care.html">Eye Care</a><a href="blog.html">Blog</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></nav>
-      <a class="button primary header-cta" href="contact.html#booking">Book a visit</a>
+      <a class="button primary header-cta" href="contact.html#booking">Book an appointment</a>
     </div>
   </header>
   <main id="main">
@@ -45,7 +60,7 @@
         <div class="section-head" data-aos-effect="fade-right">
           <p class="eyebrow"><span></span> Internal medicine</p>
           <h2 id="medicine-title">Conditions<br> and services</h2>
-          <p>Consultations for adult health, chronic conditions and preventive care.</p>
+          <p>Check-ups and ongoing care for adults.</p>
         </div>
         <div class="service-features" data-aos-effect="fade-left">
           <figure><img src="assets/glucose-care.jpg"
@@ -72,39 +87,39 @@
           </article>
           <article class="medicine-entry" data-aos-effect="fade-up">
             <img class="medicine-thumb" src="assets/services/endocrine.jpg" loading="lazy" alt="">
-            <div><h3>Endocrine disorders</h3><p>Diabetes, hypothyroidism, hyperthyroidism, obesity, PCOS and sexual dysfunction.</p></div>
+            <div><h3>Diabetes, thyroid and hormones</h3><p>Diabetes, hypothyroidism, hyperthyroidism, obesity, PCOS and sexual dysfunction.</p></div>
           </article>
           <article class="medicine-entry" data-aos-effect="fade-up">
             <img class="medicine-thumb" src="assets/services/cardiovascular.jpg" loading="lazy" alt="">
-            <div><h3>Cardiovascular disorders</h3><p>Hypertension, arrhythmia, heart failure, ischaemic heart disease and peripheral vascular disease.</p></div>
+            <div><h3>Heart and blood pressure</h3><p>Hypertension, arrhythmia, heart failure, ischaemic heart disease and peripheral vascular disease.</p></div>
           </article>
           <article class="medicine-entry" data-aos-effect="fade-up">
             <img class="medicine-thumb" src="assets/services/respiratory.jpg" loading="lazy" alt="">
-            <div><h3>Respiratory disorders</h3><p>COPD, asthma, pneumonia and interstitial lung disease.</p></div>
+            <div><h3>Lungs and breathing</h3><p>COPD, asthma, pneumonia and interstitial lung disease.</p></div>
           </article>
           <article class="medicine-entry" data-aos-effect="fade-up">
             <img class="medicine-thumb" src="assets/services/gastrointestinal.jpg" loading="lazy" alt="">
-            <div><h3>Gastrointestinal disorders</h3><p>Peptic ulcers, viral hepatitis A, B, C and E, inflammatory bowel disease, cirrhosis, ascites, pancreatitis, chronic diarrhoea and jaundice.</p></div>
+            <div><h3>Stomach, digestion and liver</h3><p>Peptic ulcers, viral hepatitis A, B, C and E, inflammatory bowel disease, cirrhosis, ascites, pancreatitis, chronic diarrhoea and jaundice.</p></div>
           </article>
           <article class="medicine-entry" data-aos-effect="fade-up">
             <img class="medicine-thumb" src="assets/services/neurological.jpg" loading="lazy" alt="">
-            <div><h3>Neurological disorders</h3><p>Stroke, migraines and other headaches, neuropathy, Parkinson’s disease and seizures.</p></div>
+            <div><h3>Brain and nerves</h3><p>Stroke, migraines and other headaches, neuropathy, Parkinson’s disease and seizures.</p></div>
           </article>
           <article class="medicine-entry" data-aos-effect="fade-up">
             <img class="medicine-thumb" src="assets/services/kidney.jpg" loading="lazy" alt="">
-            <div><h3>Kidney and urinary disorders</h3><p>Chronic kidney disease, acute kidney injury, urinary tract infections and kidney stones.</p></div>
+            <div><h3>Kidneys and urine problems</h3><p>Chronic kidney disease, acute kidney injury, urinary tract infections and kidney stones.</p></div>
           </article>
           <article class="medicine-entry" data-aos-effect="fade-up">
             <img class="medicine-thumb" src="assets/services/joint.jpg" loading="lazy" alt="">
-            <div><h3>Joint and bone disorders</h3><p>Osteoarthritis, rheumatoid arthritis, gout and osteoporosis.</p></div>
+            <div><h3>Joints and bones</h3><p>Osteoarthritis, rheumatoid arthritis, gout and osteoporosis.</p></div>
           </article>
           <article class="medicine-entry" data-aos-effect="fade-up">
             <img class="medicine-thumb" src="assets/services/infectious.jpg" loading="lazy" alt="">
-            <div><h3>Infectious diseases</h3><p>Typhoid, malaria, dengue and other viral fevers, fungal infections, tuberculosis and gastroenteritis.</p></div>
+            <div><h3>Fever and infections</h3><p>Typhoid, malaria, dengue and other viral fevers, fungal infections, tuberculosis and gastroenteritis.</p></div>
           </article>
           <article class="medicine-entry" data-aos-effect="fade-up">
             <img class="medicine-thumb" src="assets/services/preventive.jpg" loading="lazy" alt="">
-            <div><h3>Preventive and general care</h3><p>Anaemia, conditions affecting older adults, fatty liver disease, adult vaccination, lipid disorders, vitamin D and B12 deficiencies, and alcohol-related diseases.</p></div>
+            <div><h3>General health and check-ups</h3><p>Anaemia, conditions affecting older adults, fatty liver disease, adult vaccination, lipid disorders, vitamin D and B12 deficiencies, and alcohol-related diseases.</p></div>
           </article>
 
             </div>

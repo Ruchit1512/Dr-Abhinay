@@ -59,7 +59,7 @@ if (document.querySelector('#booking-form')) {
     const nameField = bookingForm.elements.patientName;
 
     if (!name) {
-      nameField.setCustomValidity('Enter your name.');
+      nameField.setCustomValidity(clinicText('Enter your name.'));
       nameField.reportValidity();
       return;
     }
@@ -71,6 +71,7 @@ if (document.querySelector('#booking-form')) {
       'Hello Arugn Clinic, I would like to request an appointment.',
       'Name: ' + name,
       'Service: ' + service,
+      service === bookingForm.dataset.selectedCareGroup && bookingForm.dataset.selectedCare && 'Care requested: ' + bookingForm.dataset.selectedCare,
       date && 'Preferred date: ' + date,
       'Please let me know your availability.'
     ].filter(Boolean).join('\n');
@@ -96,7 +97,7 @@ if (document.querySelector('.gallery-window')) {
   reducedMotion.addEventListener('change', syncGalleryMotion);
   galleryToggle.addEventListener('click', () => {
     const paused = galleryWindow.classList.toggle('is-paused');
-    galleryToggle.textContent = paused ? 'Play gallery' : 'Pause gallery';
+    galleryToggle.textContent = clinicText(paused ? 'Play gallery' : 'Pause gallery');
   });
 
   const galleryDialog = document.querySelector('#gallery-viewer');
@@ -111,7 +112,7 @@ if (document.querySelector('.gallery-window')) {
 
     event.preventDefault();
     galleryOpener = photo.closest('.gallery-copy') ? galleryToggle : photo;
-    galleryCaption.textContent = photo.getAttribute('aria-label').replace('Enlarge photo: ', '');
+    galleryCaption.textContent = clinicText(photo.getAttribute('aria-label').replace('Enlarge photo: ', ''));
     galleryImage.alt = galleryCaption.textContent;
     galleryImage.src = photo.href;
     galleryDialog.showModal();
@@ -148,9 +149,9 @@ if (document.querySelector('#hero-title')) {
     heroIndicators[index].classList.add('is-current');
 
     const copy = index === 0 ? initialHeroCopy : heroScenes[index].dataset;
-    heroTitleLine.textContent = copy.title;
-    heroAccent.textContent = copy.accent;
-    heroDescription.textContent = copy.description;
+    heroTitleLine.textContent = clinicText(copy.title);
+    heroAccent.textContent = clinicText(copy.accent);
+    heroDescription.textContent = clinicText(copy.description);
 
     if (reducedMotion.matches) return;
     const bannerText = [heroTitle, heroDescription].filter(element =>
@@ -177,6 +178,7 @@ if (document.querySelector('#hero-title')) {
     }
   }
 
+  document.addEventListener('clinic-language-change', () => showHeroScene(sceneIndex));
   document.addEventListener('visibilitychange', syncHeroMotion);
   reducedMotion.addEventListener('change', syncHeroMotion);
   syncHeroMotion();
@@ -273,4 +275,67 @@ if (window.AOS && document.querySelector('#aos-styles')?.sheet) {
 
   document.querySelector('.doctor-tabs')?.addEventListener('click', () => window.AOS.refresh());
   window.addEventListener('load', () => window.AOS.refresh(), { once: true });
+}
+
+const requestedService = new URLSearchParams(window.location.search).get('service');
+if (requestedService === 'medicine' && document.querySelector('#booking-form')) {
+  const serviceField = document.querySelector('#booking-form select[name="service"]');
+  if (!serviceField.value) serviceField.value = 'Internal medicine';
+}
+
+
+const reelsWindow = document.querySelector('.reels-window');
+if (reelsWindow) {
+  const reelsTrack = reelsWindow.querySelector('.reels-track');
+  const firstSet = reelsTrack.querySelector('.reel-set');
+  const arrowControls = reelsWindow.closest('.reels-section').querySelector('.reels-heading-actions');
+  const canAnimate = typeof reelsTrack.getAnimations === 'function';
+  let slideFrame;
+
+  function syncReelsMotion() {
+    cancelAnimationFrame(slideFrame);
+    reelsWindow.classList.remove('is-stepping');
+    reelsWindow.classList.toggle('is-moving', canAnimate && !reducedMotion.matches);
+  }
+
+  function slideReels(ticker, duration, delta) {
+    cancelAnimationFrame(slideFrame);
+    const startTime = ticker.currentTime;
+    const startedAt = performance.now();
+    reelsWindow.classList.add('is-stepping');
+
+    function draw(now) {
+      const progress = Math.min((now - startedAt) / 420, 1);
+      const eased = 1 - (1 - progress) ** 3;
+      const position = startTime + delta * eased;
+      ticker.currentTime = ((position % duration) + duration) % duration;
+      if (progress < 1) {
+        slideFrame = requestAnimationFrame(draw);
+      } else {
+        reelsWindow.classList.remove('is-stepping');
+      }
+    }
+
+    slideFrame = requestAnimationFrame(draw);
+  }
+
+  arrowControls.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-reel-direction]');
+    if (!button) return;
+    const [first, second] = firstSet.children;
+    const step = second.offsetLeft - first.offsetLeft;
+    const direction = Number(button.dataset.reelDirection);
+    const ticker = reelsTrack.getAnimations?.().find(animation => animation.animationName === 'ticker');
+    const duration = ticker?.effect?.getTiming().duration;
+
+    if (typeof duration === 'number' && duration > 0 && typeof ticker.currentTime === 'number') {
+      const delta = direction * step / firstSet.offsetWidth * duration;
+      slideReels(ticker, duration, delta);
+    } else {
+      reelsWindow.scrollBy({ left: direction * step, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    }
+  });
+  arrowControls.querySelectorAll('.reel-arrow').forEach(button => { button.hidden = false; });
+  reducedMotion.addEventListener('change', syncReelsMotion);
+  syncReelsMotion();
 }
